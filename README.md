@@ -72,7 +72,7 @@
 現在、以下の4テーブル構成をベースに設計・実装を進めています。
 
 * `users`：口コミ投稿ユーザー（設計確定）
-* `admins`：運営スタッフ・審査担当者（設計中）
+* `admins`：運営スタッフ・審査担当者（設計確定）
 * `buildings`：賃貸物件・建物マスタ（設計中）
 * `reviews`：回線口コミ・実測Ping投稿（設計中）
 
@@ -89,6 +89,21 @@
 | `remember_token` | ログイン維持トークン | `varchar(100)` | NULL可（ログイン状態保持用） |
 | `created_at` | 登録日時 | `timestamp` | 作成日時 |
 | `updated_at` | 更新日時 | `timestamp` | 更新日時 |
+
+### `admins` テーブル（運営スタッフ・審査担当者）
+
+一般ユーザー（`users`）とテーブルを分離することでセキュリティを高めています。個人情報の最小化と `users` テーブルとの設計統一のため、氏名ではなく識別コード（`staff_code`）で管理する構成です。また、権限（`role`）は運用・保守時の可読性を高めるため文字列型としています。退職後も過去の承認履歴を保持できるよう、`deleted_at`（Laravel標準の `SoftDeletes`）を採用しています。
+
+| カラム名 | 和名 | データ型 | 制約・備考 |
+| :--- | :--- | :--- | :--- |
+| `id` | スタッフID | `bigint unsigned` | 主キー（PK・内部結合用・非公開） |
+| `staff_code` | スタッフコード | `varchar(16)` | **UNIQUE**（例：`A-8F3K92`・審査履歴や識別用） |
+| `email` | メールアドレス | `varchar(255)` | **UNIQUE**（管理画面ログインID） |
+| `password` | パスワード | `varchar(255)` | 管理画面ログインパスワード |
+| `role` | 管理者権限 | `varchar(32)` | `super_admin`:最高管理者 / `reviewer`:審査スタッフ（デフォルト:`reviewer`） |
+| `created_at` | 登録日時 | `timestamp` | 作成日時 |
+| `updated_at` | 更新日時 | `timestamp` | 更新日時 |
+| `deleted_at` | 削除日時 | `timestamp` | NULL可（論理削除用 / `SoftDeletes`） |
 
 ---
 
