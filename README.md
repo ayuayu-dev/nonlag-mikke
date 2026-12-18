@@ -106,6 +106,26 @@
 | `updated_at` | 更新日時 | `timestamp` | 更新日時 |
 | `deleted_at` | 削除日時 | `timestamp` | NULL可（論理削除用 / `SoftDeletes`） |
 
+### `reviews` テーブル（配線設備の口コミ・写真投稿）
+
+ユーザーに室内のネット接続口（光コンセント・壁のLANポート・電話線ジャック等）の写真を投稿してもらい、運営スタッフが確認のうえ `wiring_type` を最終判定・承認する構成です。将来の地図検索での絞り込みに備え、`wiring_type` にインデックスを貼り、履歴保持のため `deleted_at`（論理削除）を採用しています。
+
+| カラム名 | 和名 | データ型 | 制約・備考 |
+| :--- | :--- | :--- | :--- |
+| `id` | レビューID | `bigint unsigned` | 主キー（PK） |
+| `user_id` | 投稿ユーザーID | `bigint unsigned` | FK → `users.id` |
+| `building_id` | 建物ID | `bigint unsigned` | FK → `buildings.id` |
+| `wiring_photo_path` | 壁の設備写真パス | `varchar(255)` | **必須**（S3等の保存先パス） |
+| `wiring_type` | 配線方式・壁の設備 | `varchar(32)` | **INDEX**（投稿者が任意入力・未選択は `unknown` → スタッフが写真確認のうえ最終判定・更新） |
+| `provider_name` | 利用中の回線名 | `varchar(100)` | NULL可（任意：NURO光、フレッツ光など） |
+| `comment` | 口コミ・体感コメント | `text` | NULL可（任意：使用感や管理会社の対応など） |
+| `status` | 審査ステータス | `varchar(32)` | `pending`:審査待ち / `approved`:公開中 / `rejected`:却下 |
+| `reviewed_by` | 審査スタッフID | `bigint unsigned` | NULL可（FK → `admins.id`） |
+| `reviewed_at` | 審査日時 | `timestamp` | NULL可（承認・却下された日時） |
+| `created_at` | 投稿日時 | `timestamp` | 作成日時 |
+| `updated_at` | 更新日時 | `timestamp` | 更新日時 |
+| `deleted_at` | 削除日時 | `timestamp` | NULL可（論理削除用 / `SoftDeletes`） |
+
 ---
 
 ## 🎯 今後作成予定の主な機能
