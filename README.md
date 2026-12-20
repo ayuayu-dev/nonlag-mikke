@@ -119,6 +119,26 @@
 | `updated_at` | 更新日時 | `timestamp` | 更新日時 |
 | `deleted_at` | 削除日時 | `timestamp` | NULL可（論理削除用 / `SoftDeletes`） |
 
+### `buildings` テーブル（賃貸物件・建物マスタ）
+
+ジオコーディング（Leaflet × 国土地理院API や OpenStreetMap などを組み合わせ予定）による地図ピン表示・半径検索の要となる `latitude` / `longitude` と、物件の重複・誤登録を防ぐスタッフ承認フローを備えた構成です。郵便番号や最寄り駅カラム、プライバシー保護のため部屋番号は含めず、履歴保持のため `deleted_at`（論理削除）を採用しています。
+
+| カラム名 | 和名 | データ型 | 制約・備考 |
+| :--- | :--- | :--- | :--- |
+| `id` | 建物ID | `bigint unsigned` | 主キー（PK） |
+| `name` | 建物名 | `varchar(255)` | 例：`〇〇マンション` |
+| `prefecture` | 都道府県 | `varchar(16)` | 例：`神奈川県`（プルダウン選択を想定） |
+| `city` | 市区町村 | `varchar(64)` | 例：`横浜市南区` |
+| `address_line` | 町名・番地 | `varchar(255)` | 例：`六ツ川1-2-3`（部屋番号は含めない） |
+| `latitude` | 緯度 | `decimal(10, 7)` | NULL可（Leaflet地図ピン表示・半径検索用） |
+| `longitude` | 経度 | `decimal(10, 7)` | NULL可（Leaflet地図ピン表示・半径検索用） |
+| `status` | 公開ステータス | `varchar(32)` | `pending`:審査待ち / `approved`:公開中 / `hidden`:非公開 |
+| `verified_by` | 建物承認スタッフID | `bigint unsigned` | NULL可（FK → `admins.id`） |
+| `verified_at` | 建物承認日時 | `timestamp` | NULL可（承認された日時） |
+| `created_at` | 登録日時 | `timestamp` | 作成日時 |
+| `updated_at` | 更新日時 | `timestamp` | 更新日時 |
+| `deleted_at` | 削除日時 | `timestamp` | NULL可（論理削除用 / `SoftDeletes`） |
+
 ---
 
 ## 🎯 今後作成予定の主な機能
