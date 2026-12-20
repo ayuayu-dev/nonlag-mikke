@@ -184,7 +184,7 @@
 
 設計時の技術検証や、実装で工夫した点をZennにまとめています。
 
-- [個人開発の地図アプリでNominatim（OpenStreetMap）を採用する前に確認したQ&Aメモ](ここに記事のURL)
+- [Zenn](https://zenn.dev/ayuayu)
 
 ---
 
