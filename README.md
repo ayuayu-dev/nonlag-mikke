@@ -32,7 +32,7 @@
 
 MySQLに登録したテストデータ（桜木町駅周辺の座標・承認済み39件）を、Leafletを使って地図上にピン表示するところまで実装済みです。ピンをクリックすると物件名・住所のポップアップが表示されます。
 
-<img src="docs/images/map-prototype.jpg" alt="桜木町駅周辺の配線マップ（開発中プロトタイプ）" width="240">
+<img src="docs/images/map-prototype.png" alt="桜木町駅周辺の配線マップ（開発中プロトタイプ）" width="240">
 
 ---
 
